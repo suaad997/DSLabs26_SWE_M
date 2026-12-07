@@ -18,7 +18,13 @@ public void addFirst(E data){
         tail=head;
     size++;
 }
+public E getFirst(){
+    return head.getData();
+}
 
+    public E getLast(){
+        return tail.getData();
+    }
 
 
 
