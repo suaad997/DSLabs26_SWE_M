@@ -18,6 +18,7 @@ public void addFirst(E data){
     size++;
 }
 public E getFirst(){
+    if (isEmpty())return null;
     return head.getData();
 }
 public E removeFirst(){
@@ -29,6 +30,44 @@ public E removeFirst(){
         tail=head;
     return delete;
 }
+public void addLast(E data){
+    Node<E> newNode=new Node(data,null);
+    if(isEmpty())
+        head=newNode;
+
+    else
+        tail.setNext(newNode);
+
+    tail=newNode;
+    size++;
+
+}
+public E getLast(){
+  if (isEmpty())return null;
+  return tail.getData();
+    }
+public E removeLast(){
+    if(isEmpty())return null;
+    E delete=tail.getData();
+    if(head==tail){
+        tail=null;
+        head=tail;
+    }
+    else {
+        Node<E> temp=head;
+        while (temp.getNext()!=tail){
+            temp=temp.getNext();
+        }
+        temp.setNext(null);
+        tail=temp;
+    }
+    size--;
+    return delete;
+}
+
+
+
+
 public void display(){
     Node<E> temp=head;
     while (temp!=null){
@@ -40,10 +79,6 @@ public void display(){
 }
 
 
-
- public E getLast(){
-        return tail.getData();
-    }
 
 
 

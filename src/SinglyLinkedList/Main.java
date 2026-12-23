@@ -7,10 +7,12 @@ public class Main {
         slist.addFirst(20);
         slist.addFirst(40);
         slist.addFirst(30);
+        slist.addLast(80);
+        slist.addLast(90);
         System.out.println(slist.getFirst());
         System.out.println(slist.getLast());
         slist.removeFirst();
-        slist.removeFirst();
+        slist.removeLast();
 
         slist.display();
 
